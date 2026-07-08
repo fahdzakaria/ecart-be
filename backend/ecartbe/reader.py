@@ -173,7 +173,8 @@ def _build_frame(rows: list[list], header_row: int) -> pd.DataFrame:
 
     data = [r[: len(names)] for r in rows[header_row + 1 :]
             if any(v not in (None, "") for v in r)]
-    df = pd.DataFrame(data, columns=names)
+    # dtype=object : pandas inférerait float64 et changerait les None en NaN
+    df = pd.DataFrame(data, columns=names, dtype=object)
     # colonnes sans en-tête réel ni contenu
     empty = [c for c in df.columns
              if c.startswith("Colonne ")

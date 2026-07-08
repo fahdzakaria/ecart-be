@@ -74,7 +74,7 @@ def detect_anomalies(
                 anomalies.append(Anomaly(
                     type="negative", severity="warning", side=side,
                     column=col, row_index=i, key=row_key(i) or None,
-                    message=f"Valeur négative en « {col} » : {v}.",
+                    message=f"Valeur négative en « {col} » : {norm_text(v)}.",
                 ))
         if len(values) >= _OUTLIER_MIN_N:
             nums = [v for _, v in values]
@@ -85,9 +85,9 @@ def detect_anomalies(
                         anomalies.append(Anomaly(
                             type="outlier", severity="warning", side=side,
                             column=col, row_index=i, key=row_key(i) or None,
-                            message=(f"Valeur atypique en « {col} » : {v} "
-                                     f"(moyenne {round(mean, 2)}, > {_OUTLIER_SIGMA}σ) "
-                                     "— unité à vérifier."),
+                            message=(f"Valeur atypique en « {col} » : {norm_text(v)} "
+                                     f"(moyenne {norm_text(round(mean, 2))}, "
+                                     f"> {_OUTLIER_SIGMA:g}σ) — unité à vérifier."),
                         ))
 
     # --- incohérence Quantité × PU ≠ Total ----------------------------------
@@ -101,8 +101,9 @@ def detect_anomalies(
                 anomalies.append(Anomaly(
                     type="total_mismatch", severity="error", side=side,
                     column=t, row_index=i, key=row_key(i) or None,
-                    message=(f"Incohérence : {vq} × {vp} = {round(vq * vp, 2)} "
-                             f"mais « {t} » vaut {vt}"
+                    message=(f"Incohérence : {norm_text(vq)} × {norm_text(vp)} "
+                             f"= {norm_text(round(vq * vp, 2))} "
+                             f"mais « {t} » vaut {norm_text(vt)}"
                              + (f" ({row_label(i)})" if row_label(i) else "") + "."),
                 ))
 
