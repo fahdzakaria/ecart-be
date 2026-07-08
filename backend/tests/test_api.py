@@ -133,6 +133,23 @@ def test_taille_maximale(monkeypatch):
     assert "dépasse" in r.json()["detail"]
 
 
+def test_statut_ia_et_synthese(demo_session, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    assert client.get("/api/ai/status").json() == {"mode": "rules", "model": None}
+
+    sid = demo_session["session_id"]
+    # avant comparaison : 409
+    assert client.post(f"/api/sessions/{sid}/summary").status_code == 409
+    client.post(f"/api/sessions/{sid}/compare", json=_compare_body(demo_session))
+    r = client.post(f"/api/sessions/{sid}/summary")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["mode"] == "rules"
+    assert "06 Planchers" in body["text"]
+    assert "2 erreurs" in body["text"]
+
+
 def test_session_inconnue():
     assert client.get("/api/sessions/introuvable/rows").status_code == 404
     assert client.delete("/api/sessions/introuvable").status_code == 404

@@ -8,6 +8,7 @@ services:
       # Clés IA optionnelles — sans clé, la synthèse par règles prend le relais (Phase 4)
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ECARTBE_AI_MODEL: ${ECARTBE_AI_MODEL:-}
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
     volumes:
       - ./backend:/app

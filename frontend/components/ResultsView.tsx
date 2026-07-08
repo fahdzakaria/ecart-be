@@ -5,6 +5,7 @@ import type { CompareSummary, RowDiffDto, Status } from "@/lib/api";
 import { exportUrl, fetchRows } from "@/lib/api";
 import { fmtNum, fmtSigned, moneySuffix } from "@/lib/format";
 import DiffTable from "./DiffTable";
+import SummaryPanel from "./SummaryPanel";
 
 const PAGE = 200;
 const STATUS_FILTERS: { value: Status | ""; label: string }[] = [
@@ -140,6 +141,9 @@ export default function ResultsView({
           ))}
         </div>
       )}
+
+      {/* ---- synthèse IA / règles ---------------------------------------- */}
+      <SummaryPanel key={sessionId} sessionId={sessionId} />
 
       {/* ---- filtres ---------------------------------------------------- */}
       <div className="mt-6 flex flex-wrap items-center gap-2 border-y border-rule py-2 font-mono text-[11px] uppercase tracking-wider">

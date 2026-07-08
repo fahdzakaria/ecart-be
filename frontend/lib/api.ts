@@ -152,3 +152,21 @@ export async function deleteSession(sessionId: string): Promise<void> {
 export function exportUrl(sessionId: string, kind: "xlsx" | "csv"): string {
   return `/api/sessions/${sessionId}/export.${kind}`;
 }
+
+export type AiStatus = { mode: "anthropic" | "openai" | "rules"; model: string | null };
+
+export type SummaryResponse = {
+  mode: "anthropic" | "openai" | "rules";
+  model?: string;
+  text: string;
+  fallback_from?: string;
+  fallback_reason?: string;
+};
+
+export async function aiStatus(): Promise<AiStatus> {
+  return handle(await fetch("/api/ai/status"));
+}
+
+export async function generateSummary(sessionId: string): Promise<SummaryResponse> {
+  return handle(await fetch(`/api/sessions/${sessionId}/summary`, { method: "POST" }));
+}

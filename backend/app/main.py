@@ -21,6 +21,7 @@ from ecartbe import (ColumnMapping, FileReadError, MappingResult,
 from ecartbe.demo import generate as generate_demo
 from ecartbe.report import build_csv, build_xlsx
 
+from .ai import ai_mode, generate_summary
 from .store import SessionStore, Session, Side
 
 PREVIEW_ROWS = 8
@@ -205,6 +206,7 @@ def compare(session_id: str, request: CompareRequest) -> dict:
         "sheet_a": session.sides["a"].table.sheet,
         "sheet_b": session.sides["b"].table.sheet,
         "label_col": request.label_col or mapping.roles.get("label"),
+        "total_col": mapping.roles.get("total"),
     }
     # les lignes sont servies paginées par /rows — inutile de les sérialiser ici
     return {
@@ -244,6 +246,25 @@ def rows(session_id: str, status: str | None = None, group: str | None = None,
 
     return {"total": len(selected),
             "rows": [asdict(r) for r in selected[offset:offset + limit]]}
+
+
+# --------------------------------------------------------------------------
+# Synthèse IA
+# --------------------------------------------------------------------------
+
+@app.get("/api/ai/status")
+def ai_status() -> dict:
+    """Mode de synthèse actif — l'UI l'affiche en permanence."""
+    mode, model = ai_mode()
+    return {"mode": mode, "model": model}
+
+
+@app.post("/api/sessions/{session_id}/summary")
+def summary(session_id: str) -> dict:
+    session = _get_session(session_id)
+    if session.result is None:
+        raise HTTPException(409, "Lancez d'abord une comparaison.")
+    return generate_summary(session.result, session.result_meta)
 
 
 # --------------------------------------------------------------------------

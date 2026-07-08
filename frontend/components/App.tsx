@@ -1,7 +1,7 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
-import type { CompareSummary, SessionPayload } from "@/lib/api";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { AiStatus, CompareSummary, SessionPayload } from "@/lib/api";
 import * as api from "@/lib/api";
 import FileCard from "./FileCard";
 import MappingPanel, { initialMappingState, type MappingState } from "./MappingPanel";
@@ -14,7 +14,12 @@ export default function App() {
   const [summary, setSummary] = useState<CompareSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [aiStatus, setAiStatus] = useState<AiStatus | null>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    api.aiStatus().then(setAiStatus).catch(() => setAiStatus(null));
+  }, []);
 
   const loadSession = useCallback((payload: SessionPayload) => {
     setSession(payload);
@@ -84,12 +89,22 @@ export default function App() {
             Comparateur de fichiers Excel
           </span>
         </div>
-        {session && (
-          <button type="button" onClick={onReset}
-            className="font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink">
-            ← Nouvelle comparaison
-          </button>
-        )}
+        <div className="flex items-baseline gap-4">
+          {aiStatus && (
+            <span className="border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-muted"
+              title={aiStatus.model ?? undefined}>
+              {aiStatus.mode === "rules"
+                ? "Synthèse par règles — sans clé API"
+                : `IA active — ${aiStatus.mode}`}
+            </span>
+          )}
+          {session && (
+            <button type="button" onClick={onReset}
+              className="font-mono text-[11px] uppercase tracking-wider text-muted hover:text-ink">
+              ← Nouvelle comparaison
+            </button>
+          )}
+        </div>
       </header>
 
       {error && (
