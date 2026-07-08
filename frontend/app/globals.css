@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Direction "document technique" (validée en Phase 3 avec capture) :
+   papier clair, hairlines, mono pour les chiffres. Ici : base minimale. */
+@theme {
+  --color-paper: #faf9f6;
+  --color-ink: #1c1b18;
+  --color-rule: #d8d5cc;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
