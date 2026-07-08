@@ -1,12 +1,35 @@
 @import "tailwindcss";
 
-/* Direction "document technique" (validée en Phase 3 avec capture) :
-   papier clair, hairlines, mono pour les chiffres. Ici : base minimale. */
+/* IBM Plex Mono auto-hébergée : aucune dépendance réseau au runtime */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Direction « document technique » validée en Phase 1 */
 @theme {
   --color-paper: #faf9f6;
   --color-ink: #1c1b18;
   --color-rule: #d8d5cc;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-muted: #6e6a61;
+  --color-pos: #2f6b46;
+  --color-pos-bg: #edf3ee;
+  --color-neg: #a3332e;
+  --color-neg-bg: #f7eceb;
+  --color-mod: #8a6d1f;
+  --color-mod-bg: #f5efdd;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 body {
