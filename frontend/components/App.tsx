@@ -95,7 +95,9 @@ export default function App() {
               title={aiStatus.model ?? undefined}>
               {aiStatus.mode === "rules"
                 ? "Synthèse par règles — sans clé API"
-                : `IA active — ${aiStatus.mode}`}
+                : aiStatus.mode === "ollama"
+                  ? "IA locale — gratuite, données sur la machine"
+                  : `IA active — ${aiStatus.mode}`}
             </span>
           )}
           {session && (

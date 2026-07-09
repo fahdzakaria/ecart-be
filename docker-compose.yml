@@ -8,6 +8,8 @@ services:
       # Clés IA optionnelles — sans clé, la synthèse par règles prend le relais (Phase 4)
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      # Ollama tourne sur le Mac hôte : host.docker.internal depuis le conteneur
+      ECARTBE_OLLAMA_URL: ${ECARTBE_OLLAMA_URL:-}
       ECARTBE_AI_MODEL: ${ECARTBE_AI_MODEL:-}
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
     volumes:

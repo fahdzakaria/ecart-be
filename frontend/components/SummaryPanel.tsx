@@ -8,6 +8,7 @@ const MODE_FR: Record<string, string> = {
   rules: "synthèse par règles",
   anthropic: "IA — Anthropic",
   openai: "IA — OpenAI",
+  ollama: "IA locale — Ollama",
 };
 
 export default function SummaryPanel({ sessionId }: { sessionId: string }) {
