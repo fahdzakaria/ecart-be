@@ -136,6 +136,7 @@ def test_taille_maximale(monkeypatch):
 def test_statut_ia_et_synthese(demo_session, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    monkeypatch.delenv("ECARTBE_OLLAMA_URL", raising=False)
     assert client.get("/api/ai/status").json() == {"mode": "rules", "model": None}
 
     sid = demo_session["session_id"]
