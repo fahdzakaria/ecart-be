@@ -8,6 +8,7 @@ import pandas as pd
 
 from .models import Anomaly
 from .normalize import key_part, norm_text, to_number
+from .report import fmt_num
 
 _MISMATCH_TOL = 0.02  # tolérance d'arrondi au centime sur Q × PU = Total
 _OUTLIER_SIGMA = 3.0
@@ -74,7 +75,7 @@ def detect_anomalies(
                 anomalies.append(Anomaly(
                     type="negative", severity="warning", side=side,
                     column=col, row_index=i, key=row_key(i) or None,
-                    message=f"Valeur négative en « {col} » : {norm_text(v)}.",
+                    message=f"Valeur négative en « {col} » : {fmt_num(v)}.",
                 ))
         if len(values) >= _OUTLIER_MIN_N:
             nums = [v for _, v in values]
@@ -85,8 +86,8 @@ def detect_anomalies(
                         anomalies.append(Anomaly(
                             type="outlier", severity="warning", side=side,
                             column=col, row_index=i, key=row_key(i) or None,
-                            message=(f"Valeur atypique en « {col} » : {norm_text(v)} "
-                                     f"(moyenne {norm_text(round(mean, 2))}, "
+                            message=(f"Valeur atypique en « {col} » : {fmt_num(v)} "
+                                     f"(moyenne {fmt_num(round(mean, 2))}, "
                                      f"> {_OUTLIER_SIGMA:g}σ) — unité à vérifier."),
                         ))
 
@@ -101,9 +102,9 @@ def detect_anomalies(
                 anomalies.append(Anomaly(
                     type="total_mismatch", severity="error", side=side,
                     column=t, row_index=i, key=row_key(i) or None,
-                    message=(f"Incohérence : {norm_text(vq)} × {norm_text(vp)} "
-                             f"= {norm_text(round(vq * vp, 2))} "
-                             f"mais « {t} » vaut {norm_text(vt)}"
+                    message=(f"Incohérence : {fmt_num(vq)} × {fmt_num(vp)} "
+                             f"= {fmt_num(round(vq * vp, 2))} "
+                             f"mais « {t} » vaut {fmt_num(vt)}"
                              + (f" ({row_label(i)})" if row_label(i) else "") + "."),
                 ))
 

@@ -35,7 +35,8 @@ def test_valeur_aberrante_ecart_type(table_from):
     rows.append(["1.99", "Erreur de saisie", 10000, 10, 100000])
     t = table_from(COLS, rows)
     outliers = [a for a in _detect(t) if a.type == "outlier"]
-    assert any(a.column == "Qté" and "10000" in a.message for a in outliers)
+    # les nombres des messages sont au format français (« 10 000 »)
+    assert any(a.column == "Qté" and "10 000" in a.message for a in outliers)
 
 
 def test_pas_d_aberrant_sur_petit_echantillon(table_from):
